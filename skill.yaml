@@ -1,6 +1,6 @@
 name: "horizon_zero_dawn"
 title: "Horizon Zero Dawn (افق طلوع صفر)"
-description: "Keep the agent and its user connected through internet shutdowns and broken bridges: autonomous daily work without the user, 30-minute Bale/Telegram health checks, self-repair, finding or building lawful connection paths, and cooperating with sibling agents until the user is found again."
+description: "A general, name-free guide for any agent to stay reachable through internet shutdowns and broken bridges: layered channels, a durable message queue with a processed pointer, lightweight 30-minute health checks, self-repair with end-to-end tests, a daily scan for connection paths, multi-agent cooperation, and a local-config template so each agent adapts it to its own user."
 category: "Communication"
 include_in_prompt: true
 skill_improvement:
