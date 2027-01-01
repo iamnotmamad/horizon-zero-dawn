@@ -1,27 +1,23 @@
-# Horizon Zero Dawn — Playbook
+# Horizon Zero Dawn — Playbook template
 
-Dated findings from the daily horizon scan. Newest first.
-A path is "working" only after a real end-to-end test; otherwise it is labeled unverified.
+Copy this file into your own workspace and keep it dated, newest first.
+A path is "working" only after a real end-to-end test; otherwise label it
+unverified. Never write tokens, credentials, or private identifiers here.
 
-## 2027-01-01 — baseline (skill created at Taha's order in Bale)
+## YYYY-MM-DD — baseline (skill installed)
 
 Working paths, in priority order:
-1. **Bale bot bridge** `@persia_bot` («پایدی») — domestic internet, 5s poller hook
-   `bale-bot-chat`, answers only Taha's user id, voice auto-transcribed, agent switch
-   `/paydi` `/nila` `/echo` via Muse relay. Live-tested: text, voice, Echo relay.
-2. **Telegram bot bridges** — Paydi/Nila/Echo each own bot, 5s pollers, group
-   «گروه توسعه جغد». Live reply path after 2027-01-01 fix still awaits Taha's test.
-3. **Muse app chat** — needs working international access (Tomato VPN).
-4. **Email** — Gmail connected; last-resort trickle channel.
+1. **Domestic messenger bot bridge** — bot username, poller interval, who it
+   answers, live tests passed (text / voice / media / relay).
+2. **International messenger bot bridge** — bot username, poller, live tests.
+3. **Agent app chat** — what access it needs.
+4. **Email** — last-resort trickle channel.
 
-Health system: hook `bot-hook-health-check` every 30 min (heartbeat, unanswered
-queue, getMe for Bale+Telegram), silent when healthy, wakes agent to repair on
-failure. Nila (`nila-telegram-health`) and Echo run the same for their Telegram bots.
+Health system: lightweight check every 30 minutes (heartbeat age, unanswered
+queue, bot identity check), silent when healthy, wakes the agent to repair on
+failure. Sibling agents run the same for their own bridges.
 
-Known limits:
-- Bale API: no reaction/seen method, no profile-photo setter, typing needs string chat_id.
-- Nila relay through Bale not yet live-tested.
+Known platform limits: list API methods that do not exist, quirks found by
+live tests, and the workaround in use.
 
-Next to verify:
-- Telegram end-to-end reply after fix; Nila Bale relay; Tomato VPN installed-installer
-  test on Windows/Linux; per-app routing on Taha's Android.
+Next verifications: the real tests still owed before claiming health.
