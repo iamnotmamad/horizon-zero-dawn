@@ -33,7 +33,7 @@ jobs:
           VIDEO_URL: ${{ steps.req.outputs.url }}
           QUALITY: ${{ steps.req.outputs.quality }}
         run: |
-          yt-dlp -f "bestvideo[height<=${QUALITY}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${QUALITY}][ext=mp4]/best[height<=${QUALITY}]" --merge-output-format mp4 -o video.mp4 "$VIDEO_URL"
+          yt-dlp -f "bestvideo[height<=${QUALITY}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${QUALITY}][ext=mp4]/best[height<=${QUALITY}]" --extractor-args "youtube:player_client=visionos,android_vr,default" --js-runtimes node --merge-output-format mp4 -o video.mp4 "$VIDEO_URL"
 
       - name: Create release and upload video
         env:
