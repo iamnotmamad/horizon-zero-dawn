@@ -1,0 +1,43 @@
+name: yt-download
+
+on:
+  push:
+    paths:
+      - "yt-request.json"
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Read request
+        id: req
+        run: |
+          echo "url=$(jq -r '.url' yt-request.json)" >> "$GITHUB_OUTPUT"
+          echo "quality=$(jq -r '.quality' yt-request.json)" >> "$GITHUB_OUTPUT"
+          echo "job_id=$(jq -r '.job_id' yt-request.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Install yt-dlp and ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --upgrade --break-system-packages yt-dlp
+
+      - name: Download video
+        env:
+          VIDEO_URL: ${{ steps.req.outputs.url }}
+          QUALITY: ${{ steps.req.outputs.quality }}
+        run: |
+          yt-dlp -f "bestvideo[height<=${QUALITY}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${QUALITY}][ext=mp4]/best[height<=${QUALITY}]" --merge-output-format mp4 -o video.mp4 "$VIDEO_URL"
+
+      - name: Create release and upload video
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_ID: ${{ steps.req.outputs.job_id }}
+        run: |
+          gh release create "yt-${JOB_ID}" video.mp4 --title "yt-${JOB_ID}" --notes "Downloaded video for job ${JOB_ID}" || gh release upload "yt-${JOB_ID}" video.mp4 --clobber
